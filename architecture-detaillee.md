@@ -175,3 +175,14 @@ La cible prévoit **deux copies en ligne et une hors ligne**. La copie du disque
 | Reprise et séparation des sauvegardes | La stratégie prévoit deux copies en ligne et un support chiffré hors ligne. La démonstration SQLite vérifie la restauration et l’intégrité sur des données fictives. | [CISA StopRansomware Guide](https://www.cisa.gov/sites/default/files/2025-03/StopRansomware-Guide%20508.pdf#page=5) |
 
 Ces références permettent d’expliquer les pratiques appliquées. La reprise intégrale sur un hôte neuf reste à valider. Le VPS concentre plusieurs services et sa perte impose une restauration ou une reconstruction.
+
+## 8. Règles de la plateforme et gouvernance des contenus
+
+| Politique | Application dans le produit |
+| --- | --- |
+| Conditions d’utilisation et règles de contenu | Des pages publiques décrivent les conditions d’accès et les contenus interdits. Elles sont accessibles depuis les pages principales et le catalogue vidéo. |
+| Modération et signalements | Les contrôles automatisés alimentent une file de revue. Les modérateurs peuvent masquer, maintenir en revue ou restaurer un contenu selon leurs droits. Certains modules acceptent les signalements des utilisateurs et consignent la décision. |
+| Confidentialité | La politique publique décrit les données collectées, leurs finalités et leur conservation. Les droits d’accès aux médias sont contrôlés à la lecture. Les délais réellement appliqués se vérifient dans les bases, les tâches de maintenance et les sauvegardes. |
+| Droits d’auteur | Une page publique explique comment adresser une demande de retrait. La revue humaine permet de décider du retrait et de mettre à jour la visibilité du contenu concerné. |
+
+Les règles publiées définissent les attentes des utilisateurs. Les états de modération et le journal d’audit permettent aux équipes de les appliquer et de retrouver une décision. En cas d’évolution du pipeline, vérifier que le texte public décrit toujours les états réels, notamment les cas de quota et de vérification différée.
