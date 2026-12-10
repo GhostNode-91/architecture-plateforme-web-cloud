@@ -164,3 +164,14 @@ Le schéma de base a été vérifié à vide sur le projet de référence. Une r
 ### Stratégie de sauvegarde
 
 La cible prévoit **deux copies en ligne et une hors ligne**. La copie du disque chez l’hébergeur sert à récupérer rapidement l’hôte. Une archive applicative dans un dépôt distant indépendant protège un périmètre de fichiers défini. Une copie chiffrée sur support amovible, vérifiée puis déconnectée, permet de récupérer des données si les accès en ligne sont compromis. Les archives préparées localement facilitent aussi une reprise ciblée. Vérifier le périmètre et la date de chaque copie. La restauration complète sur un nouvel hôte reste à valider.
+
+## 7. Principes d’architecture cloud et de sécurité
+
+| Principe | Application dans cette architecture | Repère |
+| --- | --- | --- |
+| Responsabilité partagée | L’hébergeur fournit le VPS. L’exploitant applique les mises à jour d’Ubuntu, configure le réseau et les services, et protège les comptes et les données. | [AWS Well-Architected, responsabilité partagée](https://docs.aws.amazon.com/wellarchitected/latest/framework/sec-shared-responsibility.html) |
+| Défense en profondeur et TLS à l’origine | Cloudflare applique un premier filtrage. Nginx applique ModSecurity et les règles OWASP CRS à l’origine. Le mode TLS strict vérifie le certificat du serveur d’origine. | [OWASP Core Rule Set](https://coreruleset.org/docs/) · [Cloudflare Full (strict)](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/) |
+| Moindre privilège | Les rôles propriétaire et modérateur ont des droits distincts. Le serveur contrôle l’autorisation au moment de l’action. La MFA protège l’accès administratif et les décisions de modération sont journalisées dans les modules concernés. | [OWASP Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) |
+| Reprise et séparation des sauvegardes | La stratégie prévoit deux copies en ligne et un support chiffré hors ligne. La démonstration SQLite vérifie la restauration et l’intégrité sur des données fictives. | [CISA StopRansomware Guide](https://www.cisa.gov/sites/default/files/2025-03/StopRansomware-Guide%20508.pdf#page=5) |
+
+Ces références permettent d’expliquer les pratiques appliquées. La reprise intégrale sur un hôte neuf reste à valider. Le VPS concentre plusieurs services et sa perte impose une restauration ou une reconstruction.
