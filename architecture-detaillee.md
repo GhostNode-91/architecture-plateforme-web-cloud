@@ -132,6 +132,8 @@ OBS transmet le flux à MediaMTX via RTMP. Le studio vérifie le droit de diffus
 
 ## 5. Pourquoi ces choix techniques
 
+Le socle serveur repose sur des composants open source et auto-hébergés, dont Ubuntu, Nginx, PHP, SQLite et FFmpeg. Une installation Ubuntu Server sans interface graphique limite les services de base à faire tourner. Le regroupement sur un VPS et l’usage de SQLite pour les modules concernés réduisent le nombre de services à exploiter. Les configurations et les données restent portables vers un autre hôte Linux compatible. Les paiements, le DNS et la modération distante conservent leurs propres dépendances fournisseurs.
+
 | Décision | Ce qu’elle simplifie | Limite et signal de changement |
 | --- | --- | --- |
 | Ubuntu Linux | Les paquets système et systemd simplifient l’installation et la reprise de Nginx, PHP-FPM, Redis et FFmpeg. Une version maintenue facilite les mises à jour de sécurité. | Il faut maintenir l’OS et tester les changements de version des paquets sur une instance de recette. |
