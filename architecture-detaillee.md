@@ -134,6 +134,8 @@ OBS transmet le flux à MediaMTX via RTMP. Le studio vérifie le droit de diffus
 
 | Décision | Ce qu’elle simplifie | Limite et signal de changement |
 | --- | --- | --- |
+| Ubuntu Linux | Les paquets système et systemd simplifient l’installation et la reprise de Nginx, PHP-FPM, Redis et FFmpeg. Une version maintenue facilite les mises à jour de sécurité. | Il faut maintenir l’OS et tester les changements de version des paquets sur une instance de recette. |
+| VPS | Un hôte généraliste permet de réunir HTTP, PHP, Node.js et les workers avec le contrôle des paquets, du réseau et du stockage. | Une panne ou une saturation de CPU, de mémoire ou de disque touche plusieurs modules. Mesurer les ralentissements pendant le transcodage pour décider quand isoler les workers. |
 | Nginx + PHP-FPM pour le socle | Nginx sert les fichiers et oriente les requêtes. PHP réutilise la session et les règles métier pour les pages, l’admin et les API | Les traitements de plusieurs secondes occupent des processus FPM. Si les files média ralentissent les requêtes utilisateur, augmenter l’isolation et la supervision des workers |
 | SQLite en WAL, avec Redis à côté | La base et les fichiers restent administrables sur une machine. Redis accélère des lectures répétées et gère des compteurs temporaires | SQLite sérialise les écritures. Mesurer les attentes et erreurs de verrouillage avant d’envisager une base client-serveur pour les modules qui en ont besoin |
 | Node.js et Socket.IO pour le multijoueur | Le serveur garde l’état de référence d’une partie. Les joueurs reçoivent le même état et la reconnexion passe par une connexion persistante | Davantage d’exploitation et d’état à récupérer en cas de redémarrage. Suivre latence de boucle, reconnexions et charge par salle avant de répartir les parties entre instances |
@@ -155,3 +157,8 @@ OBS transmet le flux à MediaMTX via RTMP. Le studio vérifie le droit de diffus
 6. Pour une reprise après incident, restaurer restic vers un dossier intermédiaire. Contrôler `PRAGMA integrity_check`, vérifier que les médias correspondent aux bases, puis remettre en service le socle, les jobs et les intégrations. Basculer le trafic et vérifier une nouvelle sauvegarde restaurable.
 
 Le schéma de base a été vérifié à vide sur le projet de référence. Une reprise intégrale sur un hôte neuf reste à valider. Les [démonstrations](README.md#exemples-à-exécuter) utilisent des données fictives et illustrent deux vérifications faisables en local.
+
+
+### Stratégie de sauvegarde
+
+La cible prévoit **deux copies en ligne et une hors ligne**. La copie du disque chez l’hébergeur sert à récupérer rapidement l’hôte. Une archive applicative dans un dépôt distant indépendant protège un périmètre de fichiers défini. Une copie chiffrée sur support amovible, vérifiée puis déconnectée, permet de récupérer des données si les accès en ligne sont compromis. Les archives préparées localement facilitent aussi une reprise ciblée. Vérifier le périmètre et la date de chaque copie. La restauration complète sur un nouvel hôte reste à valider.
